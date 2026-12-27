@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>IT & English Akademiya</title>
+    <meta
+      name="claude:search"
+      content="IT & English Akademiya, o'quv markazi. Frontend, Python, ma'lumotlar tahlili, kiberxavfsizlik, ingliz tili, IELTS va bolalar uchun ingliz tili kurslari. Qorong'i kinoteatr uslubidagi dizayn."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="prog"></div>
+
+    <header class="nav" id="nav">
+      <a href="#/" class="logo"
+        ><span class="mk">IT</span><span class="tx">&amp; ENGLISH</span></a
+      >
+      <nav class="links">
+        <a href="#/" data-r="home">Bosh sahifa</a>
+        <a href="#/courses" data-r="courses">Kurslar</a>
+        <a href="#/teachers" data-r="teachers">Ustozlar</a>
+        <a href="#/pricing" data-r="pricing">Narxlar</a>
+        <a href="#/contact" data-r="contact">Ro'yxatdan o'tish</a>
+      </nav>
+      <div class="nav-r">
+        <a href="#/" class="home-btn" id="homeBtn" aria-label="Bosh sahifa">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V21h5v-6h4v6h5V9.5" />
+          </svg>
+        </a>
+        <a href="#/contact" class="cta-n">Bepul sinov darsi</a>
+      </div>
+    </header>
+
+    <main id="app"></main>
+
+    <div class="wipe" id="wipe">
+      <i style="--i: 0"></i><i style="--i: 1"></i><i style="--i: 2"></i
+      ><i style="--i: 3"></i><i style="--i: 4"></i>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <footer>
+      <div class="fcta rv">
+        <div class="eyebrow" style="color: #444">Boshlashga tayyormisiz?</div>
+        <h2>Kelajak kasbingizni<br />bugun boshlang.</h2>
+        <a class="btn" href="#/contact">Bepul sinov darsiga yozilish</a>
+      </div>
+      <div class="fgrid">
+        <div class="wrap">
+          <div>
+            <div class="logo" style="margin-bottom: 16px">
+              <span class="mk">IT</span><span class="tx">&amp; ENGLISH</span>
+            </div>
+            <p style="color: #ddd">
+              IT va ingliz tilini bir joyda o'rganing. Amaliy loyihalar,
+              tajribali ustozlar va ish topishga yordam.
+            </p>
+          </div>
+          <div>
+            <h5>Kurslar</h5>
+            <a href="#/courses">IT kurslari</a
+            ><a href="#/courses">Ingliz tili</a><a href="#/courses">IELTS</a>
+          </div>
+          <div>
+            <h5>Markaz</h5>
+            <a href="#/teachers">Ustozlar</a><a href="#/pricing">Narxlar</a
+            ><a href="#/contact">Ro'yxatdan o'tish</a>
+          </div>
+          <div>
+            <h5>Aloqa</h5>
+            <p>itenglish@gmail.com</p>
+            <p>+998 90 555 27 27</p>
+            <p>Namangan, O'zbekiston</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="copy">
+          © 2026 IT &amp; ENGLISH AKADEMIYA. BARCHA HUQUQLAR HIMOYALANGAN.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const COURSES = [
+        {
+          id: 9,
+          name: "Kompyuter savodxonlik",
+          cat: "IT",
+          lvl: "Boshlang'ich",
+          dur: "2 oy",
+          price: 600000,
+          pm: true,
+          e: "💻",
+          g: "linear-gradient(135deg,#0c4a6e,#7dd3fc)",
+          hot: false,
+          desc: "Windows, ofis dasturlari, internet va xavfsiz ishlash ko'nikmalari.",
+          topics: [
+            ["Windows va fayllar", "2 hafta"],
+            ["Word va Excel asoslari", "3 hafta"],
+            ["Internet va elektron pochta", "1 hafta"],
+            ["Amaliy mashqlar", "2 hafta"],
+          ],
+        },
+        {
+          id: 10,
+          name: "Bolalar uchun IT",
+          cat: "IT",
+          lvl: "7–12 yosh",
+          dur: "1,5 yil",
+          price: 380000,
+          pm: true,
+          e: "🤖",
+          g: "linear-gradient(135deg,#312e81,#fde047)",
+          hot: false,
+          desc: "Scratch va robototexnika orqali bolalarga mantiqiy fikrlash va dasturlashni o'rgatamiz.",
+          topics: [
+            ["Scratch va mantiq", "6 oy"],
+            ["Animatsiya va o'yinlar", "6 oy"],
+            ["Robototexnika asoslari", "6 oy"],
+          ],
+        },
+        {
+          id: 1,
+          name: "Frontend dasturlash",
+          cat: "IT",
+          lvl: "Boshlang'ich",
+          dur: "9 oy",
+          price: 800000,
+          pm: true,
+          e: "🖥️",
+          g: "linear-gradient(135deg,#0f172a,#38bdf8)",
+          hot: true,
+          desc: "HTML, CSS, JavaScript va React bilan real veb-saytlar va ilovalar yaratishni o'rganing.",
+          topics: [
+            ["HTML va CSS", "4 hafta"],
+            ["JavaScript asoslari", "6 hafta"],
+            ["React va holat boshqaruvi", "6 hafta"],
+            ["Portfolio loyiha", "2 hafta"],
+          ],
+        },
+        {
+          id: 2,
+          name: "Python va backend",
+          cat: "IT",
+          lvl: "Boshlang'ich",
+          dur: "4 oy",
+          price: 800000,
+          pm: true,
+          e: "🐍",
+          g: "linear-gradient(135deg,#052e16,#4ade80)",
+          hot: true,
+          desc: "Python, ma'lumotlar bazasi va API yaratish. Haqiqiy server ilovasini noldan quring.",
+          topics: [
+            ["Python sintaksisi", "3 hafta"],
+            ["OOP va modullar", "4 hafta"],
+            ["Django yoki FastAPI", "6 hafta"],
+            ["Deploy va DevOps asoslari", "3 hafta"],
+          ],
+        },
+        {
+          id: 3,
+          name: "Ma'lumotlar tahlili",
+          cat: "IT",
+          lvl: "O'rta",
+          dur: "4 oy",
+          price: 1250000,
+          e: "📊",
+          g: "linear-gradient(135deg,#1e1b4b,#a78bfa)",
+          hot: false,
+          desc: "Excel, SQL, Python va vizualizatsiya. Biznes qarorlarini ma'lumotlar asosida qabul qiling.",
+          topics: [
+            ["SQL va ma'lumotlar bazasi", "4 hafta"],
+            ["Pandas va statistika", "5 hafta"],
+            ["Power BI vizualizatsiya", "3 hafta"],
+            ["Real loyiha", "2 hafta"],
+          ],
+        },
+        {
+          id: 4,
+          name: "Kiberxavfsizlik",
+          cat: "IT",
+          lvl: "O'rta",
+          dur: "14 oy",
+          price: 790000,
+          pm: true,
+          e: "🛡️",
+          g: "linear-gradient(135deg,#111827,#f87171)",
+          hot: false,
+          desc: "Tarmoq xavfsizligi, zaifliklarni aniqlash va himoya usullari bo'yicha amaliy kurs.",
+          topics: [
+            ["Tarmoq asoslari", "4 hafta"],
+            ["Linux va skriptlash", "4 hafta"],
+            ["Penetratsion test asoslari", "6 hafta"],
+            ["Hodisalarga javob berish", "4 hafta"],
+          ],
+        },
+        {
+          id: 5,
+          name: "Ingliz tili A1–A2",
+          cat: "Ingliz tili",
+          lvl: "Boshlang'ich",
+          dur: "6 oy",
+          price: 700000,
+          e: "🇬🇧",
+          g: "linear-gradient(135deg,#1c1917,#fbbf24)",
+          hot: true,
+          desc: "Kundalik muloqot, grammatika va so'z boyligini noldan boshlab rivojlantiring.",
+          topics: [
+            ["Asosiy grammatika", "6 hafta"],
+            ["Kundalik muloqot", "8 hafta"],
+            ["Tinglash va talaffuz", "6 hafta"],
+            ["Yozma nutq", "4 hafta"],
+          ],
+        },
+        {
+          id: 6,
+          name: "IELTS 6.5+",
+          cat: "Ingliz tili",
+          lvl: "Yuqori",
+          dur: "6 etap × 3 oy",
+          price: 600000,
+          pm: true,
+          e: "🎓",
+          g: "linear-gradient(135deg,#1e293b,#7dd3fc)",
+          hot: false,
+          desc: "Dastur formati, vaqt boshqaruvi va har bir bo'lim uchun maxsus strategiyalar.",
+          topics: [
+            ["Listening strategiyalari", "3 hafta"],
+            ["Reading tezligi", "3 hafta"],
+            ["Writing Task 1 & 2", "4 hafta"],
+            ["Speaking mock testlar", "2 hafta"],
+          ],
+        },
+        {
+          id: 7,
+          name: "Business English",
+          cat: "Ingliz tili",
+          lvl: "O'rta",
+          dur: "3 oy",
+          price: 550000,
+          pm: true,
+          e: "💼",
+          g: "linear-gradient(135deg,#0c0a09,#d6d3d1)",
+          hot: false,
+          desc: "Yig'ilish, taqdimot, email yozish va muzokaralar uchun ingliz tili.",
+          topics: [
+            ["Biznes lug'at", "3 hafta"],
+            ["Taqdimot va muloqot", "4 hafta"],
+            ["Email va hujjatlar", "3 hafta"],
+            ["Muzokaralar", "2 hafta"],
+          ],
+        },
+        {
+          id: 8,
+          name: "Bolalar uchun ingliz tili",
+          cat: "Ingliz tili",
+          lvl: "7–12 yosh",
+          dur: "6 oy",
+          price: 450000,
+          pm: true,
+          e: "🧸",
+          g: "linear-gradient(135deg,#3f1d38,#f472b6)",
+          hot: false,
+          desc: "O'yinlar, qo'shiqlar va hikoyalar orqali bolalar uchun qiziqarli ingliz tili.",
+          topics: [
+            ["Asosiy so'zlar", "8 hafta"],
+            ["Oddiy gaplar", "8 hafta"],
+            ["Hikoya va qo'shiq", "8 hafta"],
+            ["Mini loyihalar", "4 hafta"],
+          ],
+        },
+      ];
+      const TEACHERS = [
+        {
+          n: "Aziz Karimov",
+          r: "Frontend ustozi",
+          x: "AK",
+          c: "#7dd3fc",
+          d: "7 yil tajriba, sobiq IT kompaniya dasturchisi.",
+        },
+        {
+          n: "Malika Rahimova",
+          r: "Python va data",
+          x: "MR",
+          c: "#4ade80",
+          d: "Data analitik, 5 yillik amaliy loyihalar tajribasi.",
+        },
+        {
+          n: "Jasur Tursunov",
+          r: "Kiberxavfsizlik",
+          x: "JT",
+          c: "#f87171",
+          d: "Sertifikatlangan etik xaker, 6 yil tajriba.",
+        },
+        {
+          n: "Dilnoza Yusupova",
+          r: "IELTS va English",
+          x: "DY",
+          c: "#fbbf24",
+          d: "IELTS 8.0, 9 yillik o'qitish tajribasi.",
+        },
+      ];
+      /* ==== RASMLAR: quyidagi qatorlarga rasm URL manzilini yozing (bo'sh qolsa, rang fon ko'rinadi) ==== */
+      // Kurs rasmlari, kurs ID raqami bo'yicha (1 = Frontend, 2 = Python, 3 = Data, 4 = Kiberxavfsizlik, 5 = A1-A2, 6 = IELTS, 7 = Business English, 8 = Bolalar ingliz tili, 9 = Kompyuter savodxonlik, 10 = Bolalar uchun IT)
+      const IMG = {
+        1: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ66bt1XyThmcgR7Kymc1SGEKUoUTDm1ugsd-8Dx9cVQg&s=10",
+        2: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBNmW_1cNAY8nsWlJyE0GHNeOIBWGynGgG1s_8w39vZw&s=10",
+        3: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe_wUuD9r-PjtFnbyUzMBfpKD66ia1LeSAinmFbHkHEg&s=10",
+        4: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE1bgl1F-F5uF2SuGa-DIv40Hjwg3sq9LliSWG2Zajrw&s=10",
+        5: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaMpUTEjoCx1fHG6YNPSbuWMR09rqFE_9abtTdyeN9CA&s=10",
+        6: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0JAntF1m19iAvLL9N2umdzUebj3XpZl6-5bG00HPQZQ&s=10",
+        7: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKhCwauuO5YKpDVCvG2R9_f4I0ElWlgm8qKunQrf4y4A&s=10",
+        8: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHbR0FwPsc6UxB5Jd8AUYvnIIyp7JlpiDXxpjbTG2UHA&s=10",
+        9: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4CxATXv2HeEKc1sDJd2oULcCUe_fszrSik0p8h0BJCg&s=10",
+        10: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJV_ssGcTJcDLftj7p037r7slbPrlTNoGJy76Gx12-bg&s=10",
+      };
+      // Ustozlar rasmlari: TEACHERS ro'yxati tartibi bo'yicha (Aziz, Malika, Jasur, Dilnoza)
+      const TEACHER_IMG = [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnS5p0cNaFpDRs1WZok-nmfEUB88O0AClO2qNNxwCTcQ&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRftLti0-qEi4yd5bfooHusjp41oXkMiZ-yYgqylo8rHw&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6InMvMIMpg9JvfdN0vZcIE6fVbgCo35T7S-14HVFRALuq36Ycoc3G0GPH&s=10",
+        "data:image/jpeg;base64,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",
+      ];
+      // Media bo'limi rasmlari: code = Python dars, wave = ingliz tili, play = akademiya videosi
+      const MEDIA_IMG = {
+        code: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8sodN3diKPWRfvhxV8rQbCB4H1D4uD9rb2lNQFLDvXw&s=10",
+        wave: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzCd9K4mMjm9WWY9xLvKHtokentoB-_dsOU2aTX11dDA&s=10",
+        play: "data:image/jpeg;base64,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",
+      };
+      /* ==== RASMLAR TUGADI ==== */
+      const CATS = ["Hammasi", "IT", "Ingliz tili"];
+      let state = { cat: "Hammasi", q: "", route: null, busy: false, dQty: 1 };
+
+      const fmt = (n) =>
+        String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+      const byId = (id) => COURSES.find((c) => c.id === id);
+
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      function setCat(c) {
+        state.cat = c;
+        if (location.hash !== "#/courses") location.hash = "#/courses";
+        else render();
+      }
+      function setQ(v) {
+        state.q = v;
+        document.getElementById("grid").innerHTML = gridHTML();
+        observe();
+      }
+      function filtered() {
+        return COURSES.filter(
+          (c) =>
+            (state.cat === "Hammasi" || c.cat === state.cat) &&
+            (!state.q || c.name.toLowerCase().includes(state.q.toLowerCase())),
+        );
+      }
+      function card(c, i) {
+        return `<div class="card rv" style="--d:${(i % 3) * 100}ms" onclick="location.hash='#/course/${c.id}'">
+    <div class="cimg" style="background:${c.g}">${IMG[c.id] ? `<img class="ph" src="${IMG[c.id]}" alt="${c.name}">` : ""}${c.hot ? '<span class="badge">Mashhur</span>' : ""}<span>${c.e}</span></div>
+    <div class="cbody"><small>${c.cat} · ${c.lvl}</small><h3>${c.name}</h3><p>${c.desc}</p>
+      <div class="cmeta"><span>${c.dur}</span><b>${fmt(c.price)}${c.pm ? " / oy" : ""}</b></div></div>
+  </div>`;
+      }
+      function gridHTML() {
+        const list = filtered();
+        return list.length
+          ? list.map(card).join("")
+          : `<div class="empty">Hech narsa topilmadi.</div>`;
+      }
+
+      const pages = {
+        home() {
+          return `<section class="hero">
+    <div class="layer grid-bg" data-speed=".25"></div>
+    <div class="layer glow" data-speed=".5"></div>
+    <div class="wrap"><div class="eyebrow page">IT & Ingliz tili akademiyasi</div>
+      <h1 class="page">Texnologiya.<br>Til. Kelajak.</h1>
+      <p class="lead page">Dasturlash va ingliz tilini bir joyda o'rganing. Amaliy loyihalar, tajribali ustozlar va ish topishga yordam.</p>
+      <div class="btns page"><a class="btn solid" href="#/courses">Kurslarni ko'rish →</a><a class="btn" href="#/contact">Bepul sinov darsi</a></div>
+      <div class="chips page"><span class="pill">Frontend</span><span class="pill">Python</span><span class="pill">Data</span><span class="pill">Kiberxavfsizlik</span><span class="pill">IELTS</span><span class="pill">Business English</span></div>
+    </div>
+    <div class="hint">Pastga aylantiring</div>
+  </section>
+  <section class="sec band"><div class="wrap">
+    <div class="eyebrow rv">Yo'nalishlar</div>
+    <h2 class="rv">Ikki yo'nalish, bitta maqsad</h2>
+    <div class="tracks" style="margin-top:60px">
+      <div class="track rv" onclick="setCat('IT')" style="background:linear-gradient(160deg,#0f172a,#0c4a6e)">
+        <div class="big">IT</div>
+        <span class="tag">Dasturlash · Data · Xavfsizlik</span>
+        <h3 style="font-size:32px;margin-top:14px">IT kurslari</h3>
+        <p>Noldan boshlab amaliy loyihalar orqali ish topishga tayyorlanish.</p>
+        <ul><li>Frontend va Python</li><li>Ma'lumotlar tahlili</li><li>Kiberxavfsizlik</li></ul>
+      </div>
+      <div class="track rv" style="--d:.15s;background:linear-gradient(160deg,#1c1917,#78350f)" onclick="setCat('Ingliz tili')">
+        <div class="big">EN</div>
+        <span class="tag">Muloqot · IELTS · Business</span>
+        <h3 style="font-size:32px;margin-top:14px">Ingliz tili</h3>
+        <p>Boshlang'ichdan ilg'orgacha, xalqaro imtihonlar va kasbiy muloqot uchun.</p>
+        <ul><li>A1 dan C1 gacha</li><li>IELTS 6.5+ tayyorgarlik</li><li>Bolalar uchun kurs</li></ul>
+      </div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="head"><div><div class="eyebrow rv">Mashhur kurslar</div><h2 class="rv">Eng ko'p tanlanganlar</h2></div>
+      <a class="btn rv" href="#/courses">Barcha kurslar</a></div>
+    <div class="grid">${COURSES.filter((c) => c.hot)
+      .map(card)
+      .join("")}</div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="eyebrow rv">Media</div>
+    <h2 class="rv">Darslardan lavhalar</h2>
+    <div class="media" style="margin-top:50px">
+      <div class="mcard rv">
+        ${MEDIA_IMG.code ? `<img class="mimg" src="${MEDIA_IMG.code}" alt="Python dars">` : `<div class="screen"><div class="dots"><i></i><i></i><i></i></div><pre id="typer"></pre></div>`}
+        <div class="mcap">Python kodi: jonli dars</div>
+      </div>
+      <div class="mcard rv" style="--d:.12s">
+        ${MEDIA_IMG.wave ? `<img class="mimg" src="${MEDIA_IMG.wave}" alt="Ingliz tili">` : `<div class="wave">${Array.from({ length: 22 }, (_, k) => `<span style="--k:${k}"></span>`).join("")}</div>`}
+        <div class="mcap">Ingliz tili talaffuz mashqi</div>
+      </div>
+      <div class="mcard rv" style="--d:.24s">
+        ${MEDIA_IMG.play ? `<img class="mimg" src="${MEDIA_IMG.play}" alt="Akademiya videosi">` : `<div class="play"><span>▶</span></div>`}
+        <div class="mcap">Akademiya haqida qisqa video</div>
+      </div>
+    </div>
+  </div></section>
+  <section class="sec band" style="padding-top:60px"><div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><b>2 000+</b><span>Bitiruvchilar</span></div>
+      <div class="stat rv" style="--d:.1s"><b>85%</b><span>Ish topganlar ulushi</span></div>
+      <div class="stat rv" style="--d:.2s"><b>8</b><span>Kurs yo'nalishi</span></div>
+    </div>
+  </div></section>`;
+        },
+        courses() {
+          return `<section style="padding-top:70px"><div class="wrap">
+    <div class="eyebrow page">Kurslar</div>
+    <h1 class="page" style="font-size:clamp(42px,6vw,82px)">Yo'nalishni tanlang</h1>
+    <div class="tools page">
+      <div class="chips">${CATS.map((c) => `<button class="chip ${state.cat === c ? "on" : ""}" onclick="setCat('${c}')">${c}</button>`).join("")}</div>
+      <input class="search" placeholder="Kurs qidirish..." value="${state.q}" oninput="setQ(this.value)">
+    </div>
+    <div class="grid" id="grid">${gridHTML()}</div>
+  </div></section>`;
+        },
+        course(id) {
+          const c = byId(id);
+          if (!c)
+            return `<section><div class="wrap"><h2>Kurs topilmadi</h2><a class="back" href="#/courses">← Kurslarga qaytish</a></div></section>`;
+          return `<section style="padding-top:70px"><div class="wrap">
+    <a class="back page" href="#/courses">← Kurslarga qaytish</a>
+    <div class="detail">
+      <div class="dimg page" style="background:${c.g}">${IMG[c.id] ? `<img class="ph" src="${IMG[c.id]}" alt="${c.name}">` : c.e}</div>
+      <div class="dinfo page">
+        <small>${c.cat} · ${c.lvl} · ${c.dur}</small>
+        <h2>${c.name}</h2>
+        <p class="desc">${c.desc}</p>
+        <ul class="topics">${c.topics.map((t) => `<li>${t[0]}<span>${t[1]}</span></li>`).join("")}</ul>
+        <div class="big">${fmt(c.price)} <span style="font-size:14px;color:var(--muted);font-weight:400">${c.pm ? "/ oyiga" : "/ kurs davomida"}</span></div>
+        <a class="btn solid" href="#/contact" onclick="state.pick='${c.name}'">Kursga yozilish</a>
+      </div>
+    </div>
+  </div></section>`;
+        },
+        teachers() {
+          return `<section style="padding-top:90px"><div class="wrap">
+    <div class="eyebrow page">Ustozlar</div>
+    <h1 class="page" style="font-size:clamp(42px,6vw,82px)">Amaliyotchi ustozlar</h1>
+    <p class="lead page">Har bir ustoz o'z sohasida real tajribaga ega.</p>
+    <div class="teachers" style="margin-top:70px">
+      ${TEACHERS.map(
+        (t, i) => `<div class="teacher rv" style="--d:${i * 110}ms">
+        <div class="av" style="background:${t.c}">${TEACHER_IMG[i] ? `<img class="ph" src="${TEACHER_IMG[i]}" alt="${t.n}">` : t.x}</div>
+        <h3>${t.n}</h3><small>${t.r}</small><p>${t.d}</p></div>`,
+      ).join("")}
+    </div>
+  </div></section>`;
+        },
+        pricing() {
+          return `<section style="padding-top:90px"><div class="wrap">
+    <div class="eyebrow page">Narxlar</div>
+    <h1 class="page" style="font-size:clamp(42px,6vw,82px)">Oddiy va shaffof</h1>
+    <div class="plans" style="margin-top:70px">
+      <div class="plan rv"><h3>Start</h3><div class="pr">600 000 <small>so'm / oy</small></div>
+        <ul><li>Bitta yo'nalish</li><li>Haftada 2 dars</li><li>Materiallar</li></ul>
+        <a class="btn" href="#/contact">Tanlash</a></div>
+      <div class="plan hl rv" style="--d:.12s"><h3>Pro</h3><div class="pr">950 000 <small>so'm / oy</small></div>
+        <ul><li>Istalgan 2 yo'nalish</li><li>Haftada 3 dars</li><li>Mentor yordami</li><li>Portfolio loyiha</li></ul>
+        <a class="btn solid" href="#/contact">Tanlash</a></div>
+      <div class="plan rv" style="--d:.24s"><h3>Intensiv</h3><div class="pr">1 500 000 <small>so'm / oy</small></div>
+        <ul><li>Barcha kurslar</li><li>Kunlik darslar</li><li>Ish topishga yordam</li><li>Sertifikat</li></ul>
+        <a class="btn" href="#/contact">Tanlash</a></div>
+    </div>
+  </div></section>`;
+        },
+        contact() {
+          return `<section style="padding-top:90px"><div class="wrap split">
+    <div class="page">
+      <div class="eyebrow">Ro'yxatdan o'tish</div>
+      <h1 style="font-size:clamp(44px,6vw,84px)">Bepul sinov<br>darsi.</h1>
+      <p class="lead">Ariza qoldiring, administratorimiz 24 soat ichida siz bilan bog'lanadi.</p>
+      <div class="infos">
+        <div class="rv"><small>Telefon</small><p>+998 90 555 27 27</p></div>
+        <div class="rv"><small>Email</small><p>itenglish@gmail.com</p></div>
+        <div class="rv"><small>Manzil</small><p>Namangan, O'zbekiston</p></div>
+      </div>
+    </div>
+    <div class="form page">
+      <input placeholder="Ismingiz" id="cn">
+      <input placeholder="Telefon raqamingiz" id="cp">
+      <select id="cc">${COURSES.map((c) => `<option ${state.pick === c.name ? "selected" : ""}>${c.name}</option>`).join("")}</select>
+      <textarea rows="4" placeholder="Qo'shimcha xabar" id="cm"></textarea>
+      <button class="btn solid" onclick="sendForm()">Ariza yuborish</button>
+    </div>
+  </div></section>`;
+        },
+      };
+
+      function sendForm() {
+        const n = document.getElementById("cn").value.trim();
+        const p = document.getElementById("cp").value.trim();
+        if (!n || !p) {
+          toast("Iltimos, ism va telefon raqamingizni kiriting");
+          return;
+        }
+        ["cn", "cp", "cm"].forEach(
+          (id) => (document.getElementById(id).value = ""),
+        );
+        state.pick = null;
+        toast("Rahmat, " + n + "! Tez orada bog'lanamiz.");
+      }
+
+      function typeCode() {
+        const el = document.getElementById("typer");
+        if (!el) return;
+        const txt = "def salom():\n    print('Salom, dunyo!')\n\nsalom()";
+        let i = 0;
+        el.textContent = "";
+        clearInterval(typeCode._t);
+        typeCode._t = setInterval(() => {
+          el.textContent = txt.slice(0, ++i);
+          if (i >= txt.length) clearInterval(typeCode._t);
+        }, 45);
+      }
+
+      /* ROUTING + TRANSITIONS */
+      function currentView() {
+        const [a, b] = location.hash
+          .replace(/^#\/?/, "")
+          .split("/")
+          .filter(Boolean);
+        if (a === "courses") return ["courses", () => pages.courses()];
+        if (a === "course") return ["course:" + b, () => pages.course(+b)];
+        if (a === "teachers") return ["teachers", () => pages.teachers()];
+        if (a === "pricing") return ["pricing", () => pages.pricing()];
+        if (a === "contact") return ["contact", () => pages.contact()];
+        return ["home", () => pages.home()];
+      }
+      function render() {
+        const [key, view] = currentView();
+        document.getElementById("app").innerHTML = view();
+        state.route = key;
+        document
+          .getElementById("homeBtn")
+          .classList.toggle("show", key !== "home");
+        typeCode();
+        const group = key.startsWith("course:") ? "courses" : key;
+        document
+          .querySelectorAll(".links a")
+          .forEach((a) => a.classList.toggle("act", a.dataset.r === group));
+        window.scrollTo({ top: 0, behavior: "instant" });
+        observe();
+        onScroll();
+      }
+      function observe() {
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("on");
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.12 },
+        );
+        document
+          .querySelectorAll(".rv:not(.on)")
+          .forEach((el) => io.observe(el));
+      }
+      async function transitionTo() {
+        const [key] = currentView();
+        if (key === state.route) return;
+        if (state.busy) {
+          return;
+        }
+        state.busy = true;
+        const wipe = document.getElementById("wipe");
+        wipe.className = "wipe in";
+        await new Promise((r) => setTimeout(r, 620));
+        render();
+        wipe.className = "wipe out";
+        await new Promise((r) => setTimeout(r, 700));
+        wipe.className = "wipe";
+        state.busy = false;
+      }
+
+      /* SCROLL: navbar state, progress bar, parallax hero */
+      function onScroll() {
+        const y = window.scrollY;
+        document.getElementById("nav").classList.toggle("solid", y > 40);
+        const max = document.documentElement.scrollHeight - innerHeight;
+        document.getElementById("prog").style.width =
+          (max > 0 ? (y / max) * 100 : 0) + "%";
+        document.querySelectorAll(".hero .layer").forEach((l) => {
+          l.style.transform = `translate3d(0, ${y * parseFloat(l.dataset.speed)}px, 0)`;
+        });
+        const hw = document.querySelector(".hero .wrap");
+        if (hw) {
+          const k = Math.min(y / 500, 1);
+          hw.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+          hw.style.opacity = 1 - k * 0.8;
+        }
+      }
+      window.addEventListener("scroll", () => requestAnimationFrame(onScroll), {
+        passive: true,
+      });
+      window.addEventListener("hashchange", transitionTo);
+
+      render();
+    </script>
+  </body>
+</html>
